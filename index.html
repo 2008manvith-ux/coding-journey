@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventora — Test Demand. Validate Ideas. Build with Confidence.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ventora: {
+                            50: '#FFFEF5',
+                            100: '#FFFBEB',
+                            200: '#FEF3C7',
+                            300: '#FDE68A',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                            900: '#713F12',
+                        },
+                        dark: '#18181B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-zinc-900 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-ventora-400 selection:text-zinc-950">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-8">
+                <a href="#home" onclick="router('home'); return false;" class="flex items-center space-x-2 group">
+                    <div class="w-9 h-9 bg-zinc-900 text-ventora-400 flex items-center justify-center font-black text-xl rounded-lg group-hover:bg-zinc-800 transition">V</div>
+                    <span class="font-bold text-xl tracking-tight text-zinc-900">Ventora</span>
+                </a>
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-zinc-600">
+                    <a href="#home" onclick="router('home'); return false;" class="nav-link hover:text-zinc-900 transition" data-target="home">Home</a>
+                    <a href="#explore" onclick="router('explore'); return false;" class="nav-link hover:text-zinc-900 transition" data-target="explore">Explore</a>
+                    <a href="#how-it-works" onclick="router('how-it-works'); return false;" class="nav-link hover:text-zinc-900 transition" data-target="how-it-works">How It Works</a>
+                    <a href="#about" onclick="router('about'); return false;" class="nav-link hover:text-zinc-900 transition" data-target="about">About</a>
+                </nav>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- Role Status Indicator / Switcher -->
+                <div id="active-role-badge" class="hidden sm:flex items-center space-x-2 bg-ventora-100 border border-ventora-300 px-3 py-1.5 rounded-full text-xs font-semibold text-ventora-900">
+                    <span id="role-badge-text">Customer View</span>
+                </div>
+                <button onclick="router('login')" class="bg-zinc-900 hover:bg-zinc-800 text-ventora-400 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition flex items-center space-x-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    <span>Login / Switch Role</span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile sub-nav bar -->
+        <div class="md:hidden flex items-center justify-around bg-zinc-50 border-t border-zinc-100 px-2 py-2 text-xs font-medium text-zinc-600">
+            <a href="#home" onclick="router('home'); return false;" class="p-1 hover:text-zinc-900">Home</a>
+            <a href="#explore" onclick="router('explore'); return false;" class="p-1 hover:text-zinc-900">Explore</a>
+            <a href="#how-it-works" onclick="router('how-it-works'); return false;" class="p-1 hover:text-zinc-900">How It Works</a>
+            <a href="#about" onclick="router('about'); return false;" class="p-1 hover:text-zinc-900">About</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="app" class="flex-grow">
+        <!-- Rendered dynamically by router() -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-900 text-zinc-400 border-t border-zinc-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-7 h-7 bg-ventora-400 text-zinc-950 flex items-center justify-center font-black rounded text-sm">V</div>
+                        <span class="font-bold text-white text-lg">Ventora</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Empowering first-time inventors to test market demand, secure pre-orders, and connect with trusted manufacturers and promotional partners before production.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold text-sm mb-3">Platform</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#explore" onclick="router('explore'); return false;" class="hover:text-white transition">Explore Campaigns</a></li>
+                        <li><a href="#how-it-works" onclick="router('how-it-works'); return false;" class="hover:text-white transition">How It Works</a></li>
+                        <li><a href="#login" onclick="router('login'); return false;" class="hover:text-white transition">Demo Role Switcher</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold text-sm mb-3">Demo Roles</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#login" onclick="switchRole('customer'); return false;" class="hover:text-white transition">Customer Experience</a></li>
+                        <li><a href="#login" onclick="switchRole('inventor'); return false;" class="hover:text-white transition">Inventor Dashboard</a></li>
+                        <li><a href="#login" onclick="switchRole('manufacturer'); return false;" class="hover:text-white transition">Manufacturer Portal</a></li>
+                        <li><a href="#login" onclick="switchRole('influencer'); return false;" class="hover:text-white transition">Influencer Network</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold text-sm mb-3">Local Demo Notice</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        This is a fully self-contained local web prototype. Data is stored safely in your browser's localStorage. No real accounts, payments, or live manufacturing connections are used.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500">
+                <p>&copy; 2026 Ventora Technologies. All rights reserved. Built for inventors & makers.</p>
+                <p class="mt-2 sm:mt-0">Warm identity &middot; Zero build step &middot; Pure static frontend</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- Data Store & Initialization ---
+        const DEFAULT_CAMPAIGNS = [
+            {
+                id: 'camp-1',
+                name: 'AromaSculpt Ultrasonic Diffuser & Lamp',
+                category: 'Lifestyle',
+                description: 'A minimalist ambient lamp combined with precision scent diffusion, designed to sync natural circadian rhythms with botanical aromatherapy.',
+                creator: 'Elena Vance',
+                preorderPrice: 79,
+                fundingTarget: 15000,
+                raisedAmount: 11250,
+                preorderCount: 142,
+                productionQuantity: 500,
+                deadline: '2026-06-30',
+                deliveryDate: '2026-09-15',
+                manufacturingRequirements: 'Injection molded ABS housing, ceramic ultrasonic transducer disc, LED ring with warm/cool dimming controller.',
+                image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&auto=format&fit=crop&q=80',
+                status: 'Funding',
+                createdAt: Date.now() - 86400000 * 5
+            },
+            {
+                id: 'camp-2',
+                name: 'NovaCharge Solar Power Bank & Lantern',
+                category: 'Electronics',
+                description: 'Ultra-rugged 20,000mAh power bank with high-efficiency monocrystalline solar panels, dual USB-C PD 65W output, and 500-lumen collapsible emergency lantern.',
+                creator: 'Marcus Chen',
+                preorderPrice: 59,
+                fundingTarget: 25000,
+                raisedAmount: 21500,
+                preorderCount: 310,
+                productionQuantity: 1000,
+                deadline: '2026-07-15',
+                deliveryDate: '2026-10-01',
+                manufacturingRequirements: 'IP67 waterproof silicone overmold, SunPower solar cells, LiFePO4 battery cells with BMS protection board.',
+                image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&auto=format&fit=crop&q=80',
+                status: 'Manufacturing',
+                createdAt: Date.now() - 86400000 * 12
+            },
+            {
+                id: 'camp-3',
+                name: 'FlexiFit Modular Everyday Backpack',
+                category: 'Accessories',
+                description: 'Adaptable 24L to 35L expandable commuter backpack featuring magnetic Fidlock hardware, waterproof recycled Cordura fabric, and customizable modular packing cubes.',
+                creator: 'Sarah Jenkins',
+                preorderPrice: 129,
+                fundingTarget: 10000,
+                raisedAmount: 8400,
+                preorderCount: 95,
+                productionQuantity: 400,
+                deadline: '2026-08-01',
+                deliveryDate: '2026-10-20',
+                manufacturingRequirements: '500D Cordura nylon, YKK AquaGuard zippers, Fidlock V-buckles, custom aluminum hook hardware.',
+                image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format&fit=crop&q=80',
+                status: 'Funding',
+                createdAt: Date.now() - 86400000 * 3
+            }
+        ];
+
+        const DEFAULT_PROFILES = {
+            manufacturer: {
+                companyName: 'Apex Precision Manufacturing Ltd.',
+                username: 'apex_maker',
+                email: 'production@apexprecision.example',
+                location: 'Shenzhen, Guangdong',
+                specialty: 'Consumer electronics, silicone overmolding & PCB assembly (MOQ 300+)'
+            },
+            influencer: {
+                name: 'Tech & Gear Daily',
+                username: 'techgeardaily',
+                platform: 'YouTube / Newsletter',
+                handleLink: 'https://youtube.com/@techgeardaily',
+                audienceSize: '185,000 subscribers',
+                email: 'partnerships@techgeardaily.example'
+            }
+        };
+
+        const DEFAULT_QUOTES = [
+            {
+                id: 'q-1',
+                campaignId: 'camp-1',
+                manufacturerName: 'Apex Precision Manufacturing Ltd.',
+                username: 'apex_maker',
+                email: 'production@apexprecision.example',
+                proposedQuantity: 500,
+                unitPrice: 22.50,
+                toolingCharge: 1800,
+                estProductionTime: '35 days',
+                remarks: 'Includes custom color injection molding and drop-drop packaging.',
+                createdAt: Date.now() - 86400000 * 2
+            }
+        ];
+
+        const DEFAULT_MANUF_INTERESTS = [
+            {
+                id: 'mi-1',
+                campaignId: 'camp-1',
+                manufacturerName: 'Apex Precision Manufacturing Ltd.',
+                username: 'apex_maker',
+                email: 'production@apexprecision.example',
+                location: 'Shenzhen, Guangdong',
+                specialty: 'Consumer electronics & injection molding',
+                createdAt: Date.now() - 86400000 * 3
+            }
+        ];
+
+        const DEFAULT_INFLUENCER_INTERESTS = [
+            {
+                id: 'ii-1',
+                campaignId: 'camp-1',
+                name: 'Tech & Gear Daily',
+                username: 'techgeardaily',
+                platform: 'YouTube / Newsletter',
+                handleLink: 'https://youtube.com/@techgeardaily',
+                audienceSize: '185,000 subscribers',
+                email: 'partnerships@techgeardaily.example',
+                estimatedRate: '$450 sponsored feature + affiliate commission',
+                createdAt: Date.now() - 86400000 * 1
+            }
+        ];
+
+        function getStore(key, defaultValue) {
+            try {
+                const item = localStorage.getItem('ventora_' + key);
+                return item ? JSON.parse(item) : defaultValue;
+            } catch (e) {
+                console.error('Storage read error:', e);
+                return defaultValue;
+            }
+        }
+
+        function setStore(key, value) {
+            try {
+                localStorage.setItem('ventora_' + key, JSON.stringify(value));
+            } catch (e) {
+                console.error('Storage write error:', e);
+            }
+        }
+
+        // Initialize state if empty
+        if (!localStorage.getItem('ventora_campaigns')) {
+            setStore('campaigns', DEFAULT_CAMPAIGNS);
+        }
+        if (!localStorage.getItem('ventora_profiles')) {
+            setStore('profiles', DEFAULT_PROFILES);
+        }
+        if (!localStorage.getItem('ventora_quotes')) {
+            setStore('quotes', DEFAULT_QUOTES);
+        }
+        if (!localStorage.getItem('ventora_manuf_interests')) {
+            setStore('manuf_interests', DEFAULT_MANUF_INTERESTS);
+        }
+        if (!localStorage.getItem('ventora_influencer_interests')) {
+            setStore('influencer_interests', DEFAULT_INFLUENCER_INTERESTS);
+        }
+        if (!localStorage.getItem('ventora_role')) {
+            setStore('role', 'customer');
+        }
+        if (!localStorage.getItem('ventora_transactions')) {
+            setStore('transactions', []);
+        }
+
+        function getCurrentRole() {
+            return getStore('role', 'customer');
+        }
+
+        function switchRole(role) {
+            setStore('role', role);
+            updateRoleBadge();
+            router(getLandingRouteForRole(role));
+        }
+
+        function getLandingRouteForRole(role) {
+            if (role === 'inventor') return 'inventor-dashboard';
+            if (role === 'manufacturer') return 'manufacturer-portal';
+            if (role === 'influencer') return 'influencer-portal';
+            return 'home';
+        }
+
+        function updateRoleBadge() {
+            const role = getCurrentRole();
+            const badgeText = document.getElementById('role-badge-text');
+            const names = {
+                customer: 'Customer View',
+                inventor: 'Inventor Dashboard',
+                manufacturer: 'Manufacturer Portal',
+                influencer: 'Influencer Network'
+            };
+            if (badgeText) {
+                badgeText.textContent = names[role] || 'Customer View';
+            }
+            // Highlight active nav links
+            document.querySelectorAll('.nav-link').forEach(el => {
+                if (el.dataset.target === location.hash.replace('#', '')) {
+                    el.classList.add('text-zinc-950', 'font-bold');
+                } else {
+                    el.classList.remove('text-zinc-950', 'font-bold');
+                }
+            });
+        }
+
+        // --- Router & Views ---
+        let currentCampaignDetailId = null;
+
+        function router(route, param) {
+            window.scrollTo(0, 0);
+            location.hash = route;
+            const app = document.getElementById('app');
+            updateRoleBadge();
+
+            if (route.startsWith('campaign-detail-')) {
+                const id = route.replace('campaign-detail-', '');
+                currentCampaignDetailId = id;
+                app.innerHTML = renderCampaignDetail(id);
+                return;
+            }
+
+            switch(route) {
+                case 'home':
+                    app.innerHTML = renderHome();
+                    break;
+                case 'explore':
+                    app.innerHTML = renderExplore(param);
+                    break;
+                case 'how-it-works':
+                    app.innerHTML = renderHowItWorks();
+                    break;
+                case 'about':
+                    app.innerHTML = renderAbout();
+                    break;
+                case 'login':
+                    app.innerHTML = renderLogin();
+                    break;
+                case 'inventor-dashboard':
+                    app.innerHTML = renderInventorDashboard(param || 'overview');
+                    break;
+                case 'manufacturer-portal':
+                    app.innerHTML = renderManufacturerPortal();
+                    break;
+                case 'influencer-portal':
+                    app.innerHTML = renderInfluencerPortal();
+                    break;
+                default:
+                    app.innerHTML = renderHome();
+            }
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hash = location.hash.replace('#', '');
+            if (hash) {
+                if (hash.startsWith('campaign-detail/')) {
+                    router('campaign-detail-' + hash.split('/')[1]);
+                } else {
+                    router(hash);
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = location.hash.replace('#', '');
+            if (hash) {
+                if (hash.startsWith('campaign-detail/')) {
+                    router('campaign-detail-' + hash.split('/')[1]);
+                } else {
+                    router(hash);
+                }
+            } else {
+                router('home');
+            }
+        });
+
+        // --- Helper Formatting ---
+        function formatMoney(num) {
+            return '$' + Number(num).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g,
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // --- View 1: Home ---
+        function renderHome() {
+            const campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const totalRaised = campaigns.reduce((acc, c) => acc + Number(c.raisedAmount), 0);
+            const totalPreorders = campaigns.reduce((acc, c) => acc + Number(c.preorderCount), 0);
+
+            return `
+            <div class="fade-in">
+                <!-- Hero Section -->
+                <section class="relative bg-white border-b border-zinc-200 py-16 lg:py-24 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                            <div class="lg:col-span-7 space-y-6">
+                                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-950 leading-relaxed">
+                                    Test market demand <span class="inline-block bg-ventora-100 px-2 py-0.5 rounded">before you manufacture.</span>
+                                </h1>
+                                <p class="text-lg text-zinc-600 max-w-2xl leading-relaxed">
+                                    Ventora helps first-time inventors validate product ideas with real contributions and pre-orders, while instantly connecting with verified manufacturers and promotional influencers.
+                                </p>
+                                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+                                    <button onclick="router('explore')" class="bg-zinc-950 hover:bg-zinc-800 text-ventora-400 font-bold px-8 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center space-x-2">
+                                        <span>Explore Campaigns</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                    </button>
+                                    <button onclick="switchRole('inventor')" class="bg-ventora-100 hover:bg-ventora-200 text-ventora-900 font-bold px-8 py-3.5 rounded-xl border border-ventora-300 transition flex items-center justify-center space-x-2">
+                                        <span>Launch Your Idea</span>
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-zinc-100">
+                                    <div>
+                                        <p class="text-2xl lg:text-3xl font-black text-zinc-950">${formatMoney(totalRaised)}</p>
+                                        <p class="text-xs text-zinc-500 font-medium">Validated Capital</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl lg:text-3xl font-black text-zinc-950">${totalPreorders}</p>
+                                        <p class="text-xs text-zinc-500 font-medium">Pre-Orders Secured</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-2xl lg:text-3xl font-black text-zinc-950">${campaigns.length}</p>
+                                        <p class="text-xs text-zinc-500 font-medium">Active Innovations</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5">
+                                <div class="relative bg-zinc-900 rounded-2xl p-4 shadow-2xl border border-zinc-800">
+                                    <div class="absolute -top-3 -right-3 bg-ventora-400 text-zinc-950 font-bold text-xs px-3 py-1 rounded-full shadow">Live Prototype</div>
+                                    <img src="${campaigns[0] ? escapeHTML(campaigns[0].image) : 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&auto=format&fit=crop&q=80'}" alt="Featured Product" class="rounded-2xl object-cover w-full h-72 lg:h-80 mb-4">
+                                    <div class="p-2 space-y-2">
+                                        <div class="flex items-center justify-between text-xs font-semibold text-ventora-400 tracking-wider">
+                                            <span>${campaigns[0] ? escapeHTML(campaigns[0].category) : 'Lifestyle'}</span>
+                                            <span>${Math.round((campaigns[0].raisedAmount / campaigns[0].fundingTarget) * 100)}% Funded</span>
+                                        </div>
+                                        <h3 class="text-white font-bold text-lg leading-snug">${campaigns[0] ? escapeHTML(campaigns[0].name) : 'Sample Product'}</h3>
+                                        <p class="text-xs text-zinc-400 line-clamp-2">${campaigns[0] ? escapeHTML(campaigns[0].description) : ''}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Campaigns Section -->
+                <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Live Innovation</span>
+                            <h2 class="text-3xl font-black text-zinc-950 mt-2">Active Campaigns Seeking Demand</h2>
+                        </div>
+                        <button onclick="router('explore')" class="mt-4 sm:mt-0 text-sm font-bold text-zinc-900 hover:text-ventora-600 flex items-center space-x-1 group">
+                            <span>View all campaigns</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${campaigns.map(c => renderCampaignCard(c)).join('')}
+                    </div>
+                </section>
+
+                <!-- How It Works Teaser -->
+                <section class="bg-ventora-100/60 border-y border-ventora-200 py-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="text-center max-w-2xl mx-auto mb-12">
+                            <span class="text-xs font-bold uppercase tracking-widest text-ventora-700 bg-ventora-200 px-2.5 py-1 rounded">Simple Process</span>
+                            <h2 class="text-3xl font-black text-zinc-950 mt-2">How Ventora Works for Everyone</h2>
+                            <p class="text-sm text-zinc-600 mt-2">Four specialized roles working together to turn raw ideas into market-ready products.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-ventora-200 shadow-sm">
+                                <div class="w-10 h-10 bg-ventora-400 text-zinc-950 rounded-xl flex items-center justify-center font-black mb-4">1</div>
+                                <h3 class="font-bold text-zinc-900 text-base mb-1">Inventors</h3>
+                                <p class="text-xs text-zinc-600 leading-relaxed">Publish campaign details, specs, and pricing. Test real demand before investing in tooling.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-ventora-200 shadow-sm">
+                                <div class="w-10 h-10 bg-ventora-400 text-zinc-950 rounded-xl flex items-center justify-center font-black mb-4">2</div>
+                                <h3 class="font-bold text-zinc-900 text-base mb-1">Customers</h3>
+                                <p class="text-xs text-zinc-600 leading-relaxed">Support promising ideas with contributions or secure early pre-orders at discounted creator rates.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-ventora-200 shadow-sm">
+                                <div class="w-10 h-10 bg-ventora-400 text-zinc-950 rounded-xl flex items-center justify-center font-black mb-4">3</div>
+                                <h3 class="font-bold text-zinc-900 text-base mb-1">Manufacturers</h3>
+                                <p class="text-xs text-zinc-600 leading-relaxed">Browse high-potential opportunities, express production interest, and submit indicative tooling quotes.</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-ventora-200 shadow-sm">
+                                <div class="w-10 h-10 bg-ventora-400 text-zinc-950 rounded-xl flex items-center justify-center font-black mb-4">4</div>
+                                <h3 class="font-bold text-zinc-900 text-base mb-1">Influencers</h3>
+                                <p class="text-xs text-zinc-600 leading-relaxed">Discover upcoming category-defining products and partner with creators for early promotional features.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        function renderCampaignCard(c) {
+            const pct = Math.min(100, Math.round((c.raisedAmount / c.fundingTarget) * 100));
+            return `
+            <div onclick="router('campaign-detail/${c.id}')" class="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-48 overflow-hidden bg-zinc-100">
+                        <img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=800&auto=format&fit=crop&q=80'">
+                        <div class="absolute top-3 left-3 bg-zinc-900/80 backdrop-blur text-white text-xs font-semibold px-2.5 py-1 rounded-md">
+                            ${escapeHTML(c.category)}
+                        </div>
+                        <div class="absolute top-3 right-3 bg-ventora-400 text-zinc-950 text-xs font-bold px-2.5 py-1 rounded-md">
+                            ${escapeHTML(c.status)}
+                        </div>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <div class="flex items-center justify-between text-xs text-zinc-500 font-medium">
+                            <span>By ${escapeHTML(c.creator)}</span>
+                            <span>${c.preorderCount || 0} pre-orders</span>
+                        </div>
+                        <h3 class="font-bold text-zinc-900 text-lg leading-tight group-hover:text-ventora-600 transition">${escapeHTML(c.name)}</h3>
+                        <p class="text-xs text-zinc-600 line-clamp-2 leading-relaxed">${escapeHTML(c.description)}</p>
+                    </div>
+                </div>
+                <div class="p-5 pt-0 space-y-3">
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span class="text-zinc-950">${formatMoney(c.raisedAmount)} <span class="font-normal text-zinc-500">raised of ${formatMoney(c.fundingTarget)}</span></span>
+                            <span class="text-zinc-700">${pct}%</span>
+                        </div>
+                        <div class="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-ventora-500 h-full rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-zinc-100 text-xs">
+                        <span class="text-zinc-500 font-medium">Pre-order Price</span>
+                        <span class="font-black text-zinc-950 text-sm">${formatMoney(c.preorderPrice)}</span>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- View 2: Explore ---
+        function renderExplore(selectedCategory) {
+            const campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const categories = ['All', 'Lifestyle', 'Electronics', 'Accessories'];
+            const currentCat = selectedCategory || 'All';
+
+            const filtered = currentCat === 'All' ? campaigns : campaigns.filter(c => c.category === currentCat);
+
+            return `
+            <div class="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Explore Marketplace</span>
+                    <h1 class="text-3xl font-black text-zinc-950 mt-2">Discover New Inventions</h1>
+                    <p class="text-sm text-zinc-600 mt-1">Browse early-stage products, back ideas, or secure pre-orders from passionate inventors.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap items-center gap-2 mb-8">
+                    ${categories.map(cat => `
+                        <button onclick="router('explore', '${cat}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentCat === cat ? 'bg-zinc-950 text-ventora-400 shadow' : 'bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50'}">
+                            ${cat}
+                        </button>
+                    `).join('')}
+                </div>
+
+                ${filtered.length === 0 ? `
+                    <div class="bg-white rounded-2xl border border-zinc-200 p-12 text-center">
+                        <p class="text-zinc-500 text-sm">No campaigns found in this category.</p>
+                    </div>
+                ` : `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${filtered.map(c => renderCampaignCard(c)).join('')}
+                    </div>
+                `}
+            </div>
+            `;
+        }
+
+        // --- View 3: How It Works ---
+        function renderHowItWorks() {
+            return `
+            <div class="fade-in max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Platform Guide</span>
+                    <h1 class="text-4xl font-black text-zinc-950 tracking-tight">How Ventora Works</h1>
+                    <p class="text-sm text-zinc-600 leading-relaxed">Ventora bridges the gap between raw inventive concepts and scalable manufacturing by testing verified demand before a single mold is cut.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm space-y-4">
+                        <div class="w-12 h-12 bg-ventora-400 text-zinc-950 rounded-2xl flex items-center justify-center font-black text-lg">01</div>
+                        <h3 class="text-xl font-bold text-zinc-900">For Inventors</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Publish your product specs, target pricing, production quantity, and campaign deadline. Upload your CAD renderings or concept art. Gauge financial commitment through community support and pre-orders. Review verified manufacturing quotes and influencer outreach proposals in one tidy dashboard.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm space-y-4">
+                        <div class="w-12 h-12 bg-ventora-400 text-zinc-950 rounded-2xl flex items-center justify-center font-black text-lg">02</div>
+                        <h3 class="text-xl font-bold text-zinc-900">For Customers</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Be the first to discover category-disrupting innovations. Support early ideas with flexible contributions or guarantee your unit by placing a pre-order at exclusive creator pricing. Track funding progress and get delivered updates directly.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm space-y-4">
+                        <div class="w-12 h-12 bg-ventora-400 text-zinc-950 rounded-2xl flex items-center justify-center font-black text-lg">03</div>
+                        <h3 class="text-xl font-bold text-zinc-900">For Manufacturers</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Access a pipeline of validated, high-demand product campaigns before traditional sourcing channels. Set up your workshop profile, express direct interest, and submit indicative tooling and unit price quotes to inventors.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm space-y-4">
+                        <div class="w-12 h-12 bg-ventora-400 text-zinc-950 rounded-2xl flex items-center justify-center font-black text-lg">04</div>
+                        <h3 class="text-xl font-bold text-zinc-900">For Influencers</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">
+                            Find groundbreaking products early to feature in your newsletters, channels, or reviews. Save your media kit profile and express interest in promoting upcoming launches with simulated sponsorship estimates.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900 text-white rounded-2xl p-8 sm:p-12 text-center space-y-6">
+                    <h2 class="text-2xl sm:text-3xl font-black">Ready to test your idea or explore innovations?</h2>
+                    <p class="text-sm text-zinc-400 max-w-xl mx-auto">Switch between demo roles instantly to experience Ventora from every stakeholder perspective.</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="router('login')" class="bg-ventora-400 hover:bg-ventora-500 text-zinc-950 font-bold px-6 py-3 rounded-xl transition">Open Role Switcher</button>
+                        <button onclick="router('explore')" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-6 py-3 rounded-xl transition">Explore Campaigns</button>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- View 4: About ---
+        function renderAbout() {
+            return `
+            <div class="fade-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+                <div class="text-center space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">About Ventora</span>
+                    <h1 class="text-4xl font-black text-zinc-950 tracking-tight">Built for First-Time Inventors</h1>
+                    <p class="text-sm text-zinc-600 leading-relaxed max-w-2xl mx-auto">Ventora was engineered to eliminate the financial risks of hardware prototyping by quantifying market demand before committing to expensive production runs.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-zinc-200 p-8 sm:p-10 space-y-6 shadow-sm">
+                    <h2 class="text-xl font-bold text-zinc-900">Prototype & Demonstration Notice</h2>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        This web application is a fully functional, self-contained interactive prototype built with vanilla HTML, CSS, JavaScript, and Tailwind CSS.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-zinc-100">
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-zinc-950 text-sm flex items-center space-x-2">
+                                <span class="w-2 h-2 rounded-full bg-ventora-500"></span>
+                                <span>Local Browser Storage</span>
+                            </h3>
+                            <p class="text-xs text-zinc-500 leading-relaxed">All campaigns, profiles, quotes, and pre-orders persist locally in your browser's <code class="bg-zinc-100 px-1 py-0.5 rounded text-zinc-800">localStorage</code>. Data is shared across roles on this browser instance.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-zinc-950 text-sm flex items-center space-x-2">
+                                <span class="w-2 h-2 rounded-full bg-ventora-500"></span>
+                                <span>Simulated Transactions</span>
+                            </h3>
+                            <p class="text-xs text-zinc-500 leading-relaxed">Support contributions and pre-orders update totals instantly without requiring real payment processing, credit cards, or external accounts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        // --- View 5: Login / Role Selector ---
+        function renderLogin() {
+            const currentRole = getCurrentRole();
+            const roles = [
+                {
+                    id: 'customer',
+                    name: 'Customer',
+                    desc: 'Discover new product campaigns, support ideas with contributions, or secure early-bird pre-orders.',
+                    icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z'
+                },
+                {
+                    id: 'inventor',
+                    name: 'Inventor',
+                    desc: 'Create and publish campaigns, manage funding goals, review manufacturer quotes and influencer interest.',
+                    icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
+                },
+                {
+                    id: 'manufacturer',
+                    name: 'Manufacturer',
+                    desc: 'Browse verified opportunities, save workshop profiles, express production interest, and submit tooling quotes.',
+                    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'
+                },
+                {
+                    id: 'influencer',
+                    name: 'Influencer',
+                    desc: 'Explore upcoming category innovations, save media kit profiles, and express promotional interest with estimates.',
+                    icon: 'M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z'
+                }
+            ];
+
+            return `
+            <div class="fade-in max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Demo Role Switcher</span>
+                    <h1 class="text-4xl font-black text-zinc-950 tracking-tight">Select Your Experience</h1>
+                    <p class="text-sm text-zinc-600 leading-relaxed">Ventora features four integrated user roles sharing a single in-memory dataset. Choose a role below to explore its tailored tools and workflows.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${roles.map(r => `
+                        <div onclick="switchRole('${r.id}')" class="bg-white p-8 rounded-2xl border-2 transition cursor-pointer flex flex-col justify-between group ${currentRole === r.id ? 'border-zinc-950 shadow-lg bg-zinc-50/50' : 'border-zinc-200 hover:border-ventora-400 hover:shadow-md'}">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="w-12 h-12 rounded-2xl bg-ventora-100 text-ventora-900 flex items-center justify-center group-hover:bg-ventora-400 transition">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${r.icon}"/></svg>
+                                    </div>
+                                    ${currentRole === r.id ? '<span class="bg-zinc-950 text-ventora-400 text-xs font-bold px-3 py-1 rounded-full">Active Role</span>' : '<span class="text-xs font-bold text-zinc-400 group-hover:text-zinc-900 transition">Switch to this &rarr;</span>'}
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-zinc-900">${r.name}</h3>
+                                    <p class="text-xs text-zinc-600 mt-2 leading-relaxed">${r.desc}</p>
+                                </div>
+                            </div>
+                            <div class="pt-6 mt-6 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-zinc-900">
+                                <span class="group-hover:text-ventora-600 transition">Launch ${r.name} Experience</span>
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        // --- View 6: Campaign Detail Page ---
+        function renderCampaignDetail(id) {
+            const campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const c = campaigns.find(item => item.id === id);
+            if (!c) {
+                return `
+                <div class="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
+                    <h1 class="text-2xl font-bold text-zinc-900">Campaign Not Found</h1>
+                    <p class="text-sm text-zinc-600">The requested innovation campaign could not be located.</p>
+                    <button onclick="router('explore')" class="bg-zinc-900 text-ventora-400 font-bold px-6 py-2.5 rounded-xl text-xs">Return to Explore</button>
+                </div>
+                `;
+            }
+
+            const pct = Math.min(100, Math.round((c.raisedAmount / c.fundingTarget) * 100));
+            const role = getCurrentRole();
+
+            // Find manufacturer quotes & interest for this campaign
+            const quotes = getStore('quotes', DEFAULT_QUOTES).filter(q => q.campaignId === c.id);
+            const manufInterests = getStore('manuf_interests', DEFAULT_MANUF_INTERESTS).filter(mi => mi.campaignId === c.id);
+            const influencerInterests = getStore('influencer_interests', DEFAULT_INFLUENCER_INTERESTS).filter(ii => ii.campaignId === c.id);
+
+            return `
+            <div class="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                <!-- Top Back / Role Indicator Bar -->
+                <div class="flex items-center justify-between">
+                    <button onclick="router('explore')" class="text-xs font-bold text-zinc-600 hover:text-zinc-950 flex items-center space-x-1 bg-white border border-zinc-200 px-3 py-1.5 rounded-lg shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                        <span>Back to Explore</span>
+                    </button>
+                    <div class="text-xs font-semibold text-zinc-500 bg-white border border-zinc-200 px-3 py-1.5 rounded-lg shadow-sm">
+                        Viewing as: <span class="font-bold text-zinc-900 uppercase">${role}</span>
+                    </div>
+                </div>
+
+                <!-- Campaign Hero Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Left: Image & Description -->
+                    <div class="lg:col-span-7 space-y-8">
+                        <div class="rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200 shadow-sm aspect-video">
+                            <img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.name)}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=800&auto=format&fit=crop&q=80'">
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-zinc-200 p-8 space-y-6 shadow-sm">
+                            <div>
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="bg-ventora-100 text-ventora-900 text-xs font-bold px-2.5 py-1 rounded">${escapeHTML(c.category)}</span>
+                                    <span class="bg-zinc-100 text-zinc-800 text-xs font-bold px-2.5 py-1 rounded">${escapeHTML(c.status)}</span>
+                                </div>
+                                <h1 class="text-3xl sm:text-4xl font-black text-zinc-950 tracking-tight">${escapeHTML(c.name)}</h1>
+                                <p class="text-xs text-zinc-500 mt-1">Created by <span class="font-bold text-zinc-900">${escapeHTML(c.creator)}</span> &middot; Published ${new Date(c.createdAt).toLocaleDateString()}</p>
+                            </div>
+                            <div class="border-t border-zinc-100 pt-6 space-y-3">
+                                <h3 class="font-bold text-zinc-900 text-sm uppercase tracking-wider">Product Description</h3>
+                                <p class="text-sm text-zinc-600 leading-relaxed">${escapeHTML(c.description)}</p>
+                            </div>
+                            <div class="border-t border-zinc-100 pt-6 space-y-3">
+                                <h3 class="font-bold text-zinc-900 text-sm uppercase tracking-wider">Manufacturing Requirements & Specs</h3>
+                                <p class="text-sm text-zinc-600 leading-relaxed">${escapeHTML(c.manufacturingRequirements)}</p>
+                            </div>
+                        </div>
+
+                        <!-- Role-Specific Action Triggers for Manufacturer & Influencer -->
+                        ${role === 'manufacturer' ? `
+                        <div class="bg-ventora-50 border-2 border-ventora-300 rounded-2xl p-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-ventora-800 bg-ventora-200 px-2 py-0.5 rounded">Manufacturer Portal</span>
+                                <h3 class="text-xl font-black text-zinc-950 mt-2">Express Interest & Submit Indicative Quote</h3>
+                                <p class="text-xs text-zinc-600 mt-1">Send your workshop profile and formal tooling/unit price quote directly to inventor ${escapeHTML(c.creator)}.</p>
+                            </div>
+                            <form onsubmit="submitManufacturerQuote(event, '${c.id}')" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-zinc-700 mb-1">Proposed Quantity</label>
+                                        <input type="number" id="q-qty" value="${c.productionQuantity}" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-zinc-700 mb-1">Unit Price ($)</label>
+                                        <input type="number" step="0.01" id="q-unit" placeholder="22.50" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-zinc-700 mb-1">Setup / Tooling Charge ($)</label>
+                                        <input type="number" id="q-tooling" placeholder="1500" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-zinc-700 mb-1">Estimated Production Time</label>
+                                        <input type="text" id="q-time" placeholder="35 days" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Remarks & Packaging Notes</label>
+                                    <textarea id="q-remarks" rows="2" placeholder="Includes custom color injection molding..." class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500"></textarea>
+                                </div>
+                                <div class="flex items-center justify-between pt-2">
+                                    <button type="submit" class="bg-zinc-950 text-ventora-400 font-bold px-6 py-3 rounded-xl text-xs hover:bg-zinc-800 transition">Submit Indicative Quote</button>
+                                    <button type="button" onclick="expressManufacturerInterest('${c.id}')" class="bg-white border border-zinc-300 text-zinc-900 font-bold px-6 py-3 rounded-xl text-xs hover:bg-zinc-100 transition">Express Interest Only</button>
+                                </div>
+                                <div id="manuf-feedback" class="text-xs font-bold text-green-700 hidden"></div>
+                            </form>
+                        </div>
+                        ` : ''}
+
+                        ${role === 'influencer' ? `
+                        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-8 space-y-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-purple-700 bg-purple-100 px-2 py-0.5 rounded">Influencer Network</span>
+                                <h3 class="text-xl font-black text-zinc-950 mt-2">Express Promotional Interest</h3>
+                                <p class="text-xs text-zinc-600 mt-1">Send your media kit and promotional rates to inventor ${escapeHTML(c.creator)}.</p>
+                            </div>
+                            <form onsubmit="submitInfluencerInterest(event, '${c.id}')" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Simulated Sponsorship Rate / Offer Estimate</label>
+                                    <input type="text" id="inf-rate" placeholder="$450 sponsored feature + affiliate commission" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <p class="text-[10px] text-zinc-500 mt-1">*Note: Labeled as a simulated estimate, not a confirmed deal.</p>
+                                </div>
+                                <button type="submit" class="bg-zinc-950 text-purple-300 font-bold px-6 py-3 rounded-xl text-xs hover:bg-zinc-800 transition">Send Interest & Profile</button>
+                                <div id="inf-feedback" class="text-xs font-bold text-green-700 hidden"></div>
+                            </form>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Right: Funding Widget & Separate Actions (Support vs Pre-order) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-2xl border border-zinc-200 p-8 space-y-6 shadow-sm sticky top-24">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-3xl sm:text-4xl font-black text-zinc-950">${formatMoney(c.raisedAmount)}</span>
+                                    <span class="text-xs font-bold text-zinc-500">Target: ${formatMoney(c.fundingTarget)}</span>
+                                </div>
+                                <div class="w-full bg-zinc-100 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-ventora-500 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                                </div>
+                                <div class="flex justify-between text-xs font-bold text-zinc-600 pt-1">
+                                    <span>${pct}% Funded</span>
+                                    <span>${c.preorderCount || 0} Pre-orders</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-100 text-xs">
+                                <div>
+                                    <span class="text-zinc-500 block">Campaign Deadline</span>
+                                    <span class="font-bold text-zinc-950">${c.deadline}</span>
+                                </div>
+                                <div>
+                                    <span class="text-zinc-500 block">Est. Delivery</span>
+                                    <span class="font-bold text-zinc-950">${c.deliveryDate}</span>
+                                </div>
+                                <div>
+                                    <span class="text-zinc-500 block">Production Qty</span>
+                                    <span class="font-bold text-zinc-950">${c.productionQuantity} units</span>
+                                </div>
+                                <div>
+                                    <span class="text-zinc-500 block">Pre-order Price</span>
+                                    <span class="font-bold text-zinc-950 text-sm">${formatMoney(c.preorderPrice)}</span>
+                                </div>
+                            </div>
+
+                            <!-- Actions Box: Separate Support & Pre-order -->
+                            <div class="space-y-6 pt-6 border-t border-zinc-100">
+                                <!-- Action 1: Support This Idea -->
+                                <div class="bg-zinc-50 p-5 rounded-2xl border border-zinc-200 space-y-3">
+                                    <h4 class="font-bold text-zinc-900 text-sm">Support This Idea</h4>
+                                    <p class="text-xs text-zinc-600">Contribute any amount to help fund prototyping and tooling.</p>
+                                    <form onsubmit="handleSupportAction(event, '${c.id}')" class="flex items-center space-x-2">
+                                        <div class="relative flex-grow">
+                                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-xs font-bold text-zinc-500">$</span>
+                                            <input type="number" min="1" id="support-amount" placeholder="25" required class="w-full bg-white border border-zinc-300 rounded-xl pl-7 pr-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                        </div>
+                                        <button type="submit" class="bg-zinc-950 text-ventora-400 font-bold px-4 py-2 rounded-xl text-xs hover:bg-zinc-800 transition whitespace-nowrap">Support</button>
+                                    </form>
+                                    <div id="support-feedback" class="text-xs font-bold text-green-700 hidden"></div>
+                                </div>
+
+                                <!-- Action 2: Pre-order This Product -->
+                                <div class="bg-ventora-50 p-5 rounded-2xl border border-ventora-300 space-y-3">
+                                    <h4 class="font-bold text-zinc-900 text-sm">Pre-Order This Product</h4>
+                                    <p class="text-xs text-zinc-600">Secure your unit at ${formatMoney(c.preorderPrice)} before manufacturing begins.</p>
+                                    <form onsubmit="handlePreorderAction(event, '${c.id}', ${c.preorderPrice})" class="space-y-3">
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-zinc-700 mb-1">Quantity</label>
+                                                <input type="number" min="1" value="1" id="po-qty" onchange="calcTotal(${c.preorderPrice})" class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-zinc-700 mb-1">Total Due</label>
+                                                <div id="po-total-display" class="bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-black text-zinc-950 flex items-center h-[34px]">${formatMoney(c.preorderPrice)}</div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <input type="text" id="po-name" placeholder="Your Name" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500 mb-2">
+                                            <input type="email" id="po-email" placeholder="Your Email Address" required class="w-full bg-white border border-zinc-300 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                        </div>
+                                        <button type="submit" class="w-full bg-ventora-400 hover:bg-ventora-500 text-zinc-950 font-bold py-2.5 rounded-xl text-xs transition shadow-sm">Place Simulated Pre-Order</button>
+                                    </form>
+                                    <div id="po-feedback" class="text-xs font-bold text-green-700 hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inventor / Stakeholder Visibility Summary Box -->
+                        ${role === 'inventor' ? `
+                        <div class="bg-white rounded-2xl border border-zinc-200 p-6 space-y-4 shadow-sm">
+                            <h3 class="font-bold text-zinc-900 text-sm">Inventor Response Summary</h3>
+                            <div class="text-xs space-y-2 text-zinc-600">
+                                <p><span class="font-bold text-zinc-900">${quotes.length}</span> Manufacturer Quote(s) received</p>
+                                <p><span class="font-bold text-zinc-900">${manufInterests.length}</span> Manufacturer Interest(s)</p>
+                                <p><span class="font-bold text-zinc-900">${influencerInterests.length}</span> Influencer Proposal(s)</p>
+                            </div>
+                            <button onclick="router('inventor-dashboard', 'my-campaigns')" class="w-full bg-zinc-900 text-ventora-400 font-bold py-2 rounded-xl text-xs">View Full Details in Dashboard</button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function calcTotal(price) {
+            const qty = parseInt(document.getElementById('po-qty').value) || 1;
+            const total = qty * price;
+            document.getElementById('po-total-display').textContent = formatMoney(total);
+        }
+
+        function handleSupportAction(e, campaignId) {
+            e.preventDefault();
+            const amt = parseFloat(document.getElementById('support-amount').value);
+            if (!amt || amt <= 0) return;
+
+            let campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const idx = campaigns.findIndex(c => c.id === campaignId);
+            if (idx !== -1) {
+                campaigns[idx].raisedAmount = Number(campaigns[idx].raisedAmount) + amt;
+                setStore('campaigns', campaigns);
+
+                let txs = getStore('transactions', []);
+                txs.push({ id: 'tx-' + Date.now(), campaignId, type: 'support', amount: amt, date: Date.now() });
+                setStore('transactions', txs);
+
+                const fb = document.getElementById('support-feedback');
+                fb.textContent = `Success! Contributed ${formatMoney(amt)}. Campaign totals updated.`;
+                fb.classList.remove('hidden');
+                setTimeout(() => { router('campaign-detail-' + campaignId); }, 1200);
+            }
+        }
+
+        function handlePreorderAction(e, campaignId, price) {
+            e.preventDefault();
+            const qty = parseInt(document.getElementById('po-qty').value) || 1;
+            const name = document.getElementById('po-name').value;
+            const email = document.getElementById('po-email').value;
+
+            let campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const idx = campaigns.findIndex(c => c.id === campaignId);
+            if (idx !== -1) {
+                const total = qty * price;
+                campaigns[idx].raisedAmount = Number(campaigns[idx].raisedAmount) + total;
+                campaigns[idx].preorderCount = (Number(campaigns[idx].preorderCount) || 0) + qty;
+                setStore('campaigns', campaigns);
+
+                let txs = getStore('transactions', []);
+                txs.push({ id: 'tx-' + Date.now(), campaignId, type: 'preorder', qty, total, name, email, date: Date.now() });
+                setStore('transactions', txs);
+
+                const fb = document.getElementById('po-feedback');
+                fb.textContent = `Success! Pre-ordered ${qty} unit(s) for ${formatMoney(total)}. Thank you, ${name}!`;
+                fb.classList.remove('hidden');
+                setTimeout(() => { router('campaign-detail-' + campaignId); }, 1500);
+            }
+        }
+
+        // --- View 7: Inventor Experience ---
+        function renderInventorDashboard(subTab) {
+            const activeTab = subTab || 'overview';
+            const campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const quotes = getStore('quotes', DEFAULT_QUOTES);
+            const manufInterests = getStore('manuf_interests', DEFAULT_MANUF_INTERESTS);
+            const influencerInterests = getStore('influencer_interests', DEFAULT_INFLUENCER_INTERESTS);
+
+            const totalRaised = campaigns.reduce((acc, c) => acc + Number(c.raisedAmount), 0);
+            const totalPreorders = campaigns.reduce((acc, c) => acc + Number(c.preorderCount), 0);
+
+            return `
+            <div class="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Inventor Studio</span>
+                        <h1 class="text-3xl font-black text-zinc-950 mt-2">Inventor Dashboard</h1>
+                        <p class="text-sm text-zinc-600 mt-1">Manage campaigns, track funding progress, and review manufacturer & influencer responses.</p>
+                    </div>
+                    <button onclick="router('inventor-dashboard', 'create')" class="bg-zinc-950 text-ventora-400 font-bold px-6 py-3 rounded-xl text-xs hover:bg-zinc-800 transition shadow-sm flex items-center space-x-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                        <span>Create New Campaign</span>
+                    </button>
+                </div>
+
+                <!-- Sub-Navigation Tabs -->
+                <div class="flex items-center space-x-2 border-b border-zinc-200 pb-4">
+                    <button onclick="router('inventor-dashboard', 'overview')" class="px-5 py-2 rounded-xl text-xs font-bold transition ${activeTab === 'overview' ? 'bg-zinc-950 text-ventora-400' : 'bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50'}">Overview & Summary</button>
+                    <button onclick="router('inventor-dashboard', 'my-campaigns')" class="px-5 py-2 rounded-xl text-xs font-bold transition ${activeTab === 'my-campaigns' ? 'bg-zinc-950 text-ventora-400' : 'bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50'}">My Campaigns (${campaigns.length})</button>
+                    <button onclick="router('inventor-dashboard', 'create')" class="px-5 py-2 rounded-xl text-xs font-bold transition ${activeTab === 'create' ? 'bg-zinc-950 text-ventora-400' : 'bg-white text-zinc-700 border border-zinc-200 hover:bg-zinc-50'}">Publish Campaign</button>
+                </div>
+
+                <!-- Tab Content: Overview -->
+                ${activeTab === 'overview' ? `
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-zinc-200 shadow-sm space-y-1">
+                                <span class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Campaigns</span>
+                                <p class="text-3xl font-black text-zinc-950">${campaigns.length}</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-zinc-200 shadow-sm space-y-1">
+                                <span class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Funds Raised</span>
+                                <p class="text-3xl font-black text-zinc-950">${formatMoney(totalRaised)}</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-zinc-200 shadow-sm space-y-1">
+                                <span class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Total Pre-Orders</span>
+                                <p class="text-3xl font-black text-zinc-950">${totalPreorders}</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-zinc-200 shadow-sm space-y-1">
+                                <span class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Active Campaigns</span>
+                                <p class="text-3xl font-black text-zinc-950">${campaigns.filter(c => c.status !== 'Completed').length}</p>
+                            </div>
+                        </div>
+
+                        <!-- Campaign Rows with Expandable Summary -->
+                        <div class="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-sm">
+                            <div class="px-6 py-4 border-b border-zinc-100 flex items-center justify-between">
+                                <h3 class="font-bold text-zinc-900 text-sm">Campaign Performance & Stakeholder Responses</h3>
+                                <span class="text-xs text-zinc-500">Click any row to expand details</span>
+                            </div>
+                            <div class="divide-y divide-zinc-100">
+                                ${campaigns.map(c => {
+                                    const cQuotes = quotes.filter(q => q.campaignId === c.id);
+                                    const cManuf = manufInterests.filter(mi => mi.campaignId === c.id);
+                                    const cInf = influencerInterests.filter(ii => ii.campaignId === c.id);
+                                    const pct = Math.min(100, Math.round((c.raisedAmount / c.fundingTarget) * 100));
+
+                                    return `
+                                    <div class="p-6 hover:bg-zinc-50 transition">
+                                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                            <div class="flex items-center space-x-4">
+                                                <img src="${escapeHTML(c.image)}" alt="" class="w-16 h-16 rounded-xl object-cover bg-zinc-100 border border-zinc-200 flex-shrink-0" onerror="this.src='https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?w=800&auto=format&fit=crop&q=80'">
+                                                <div class="space-y-1">
+                                                    <div class="flex items-center space-x-2">
+                                                        <span class="bg-ventora-100 text-ventora-900 text-[10px] font-bold px-2 py-0.5 rounded">${escapeHTML(c.category)}</span>
+                                                        <span class="bg-zinc-100 text-zinc-800 text-[10px] font-bold px-2 py-0.5 rounded">${escapeHTML(c.status)}</span>
+                                                    </div>
+                                                    <h4 class="font-bold text-zinc-900 text-base">${escapeHTML(c.name)}</h4>
+                                                    <p class="text-xs text-zinc-500">Target: ${formatMoney(c.fundingTarget)} &middot; Deadline: ${c.deadline}</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center space-x-6 text-xs">
+                                                <div>
+                                                    <span class="text-zinc-500 block">Raised</span>
+                                                    <span class="font-black text-zinc-950 text-sm">${formatMoney(c.raisedAmount)} (${pct}%)</span>
+                                                </div>
+                                                <div>
+                                                    <span class="text-zinc-500 block">Pre-Orders</span>
+                                                    <span class="font-black text-zinc-950 text-sm">${c.preorderCount || 0}</span>
+                                                </div>
+                                                <div>
+                                                    <span class="text-zinc-500 block">Manufacturer Quotes</span>
+                                                    <span class="font-black text-ventora-700 text-sm">${cQuotes.length}</span>
+                                                </div>
+                                                <div>
+                                                    <span class="text-zinc-500 block">Influencer Interest</span>
+                                                    <span class="font-black text-purple-700 text-sm">${cInf.length}</span>
+                                                </div>
+                                                <button onclick="router('campaign-detail/${c.id}')" class="bg-zinc-900 text-ventora-400 font-bold px-4 py-2 rounded-xl text-xs">View Public Page</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Expanded Summary Details -->
+                                        <div class="mt-6 pt-6 border-t border-zinc-100 grid grid-cols-1 md:grid-cols-2 gap-6 bg-zinc-50/50 p-4 rounded-2xl">
+                                            <!-- Manufacturer Responses -->
+                                            <div class="space-y-3">
+                                                <h5 class="font-bold text-zinc-900 text-xs uppercase tracking-wider">Manufacturer Quotes & Interest (${cQuotes.length})</h5>
+                                                ${cQuotes.length === 0 ? '<p class="text-xs text-zinc-500 italic">No manufacturer quotes submitted yet. Manufacturers can submit quotes from the Explore view.</p>' :
+                                                    cQuotes.map(q => `
+                                                        <div class="bg-white p-3 rounded-xl border border-zinc-200 text-xs space-y-1">
+                                                            <div class="flex justify-between font-bold text-zinc-900">
+                                                                <span>${escapeHTML(q.manufacturerName)} (@${escapeHTML(q.username)})</span>
+                                                                <span class="text-ventora-700">${formatMoney(q.unitPrice)}/unit</span>
+                                                            </div>
+                                                            <p class="text-zinc-600">Qty: ${q.proposedQuantity} &middot; Tooling: ${formatMoney(q.toolingCharge)} &middot; Time: ${escapeHTML(q.estProductionTime)}</p>
+                                                            <p class="text-zinc-500 text-[11px] italic">Remarks: ${escapeHTML(q.remarks)} &middot; Contact: ${escapeHTML(q.email)}</p>
+                                                        </div>
+                                                    `).join('')
+                                                }
+                                            </div>
+
+                                            <!-- Influencer Responses -->
+                                            <div class="space-y-3">
+                                                <h5 class="font-bold text-zinc-900 text-xs uppercase tracking-wider">Influencer Promotion Proposals (${cInf.length})</h5>
+                                                ${cInf.length === 0 ? '<p class="text-xs text-zinc-500 italic">No influencer proposals received yet.</p>' :
+                                                    cInf.map(ii => `
+                                                        <div class="bg-white p-3 rounded-xl border border-zinc-200 text-xs space-y-1">
+                                                            <div class="flex justify-between font-bold text-zinc-900">
+                                                                <span>${escapeHTML(ii.name)} (${escapeHTML(ii.audienceSize)})</span>
+                                                                <span class="text-purple-700">${escapeHTML(ii.estimatedRate)}</span>
+                                                            </div>
+                                                            <p class="text-zinc-600">Platform: ${escapeHTML(ii.platform)} &middot; Handle: <a href="${escapeHTML(ii.handleLink)}" target="_blank" class="text-blue-600 underline">${escapeHTML(ii.handleLink)}</a></p>
+                                                            <p class="text-zinc-500 text-[11px]">Contact Email: ${escapeHTML(ii.email)}</p>
+                                                        </div>
+                                                    `).join('')
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Tab Content: My Campaigns -->
+                ${activeTab === 'my-campaigns' ? `
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${campaigns.map(c => renderCampaignCard(c)).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Tab Content: Create Campaign -->
+                ${activeTab === 'create' ? `
+                    <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-zinc-200 p-8 sm:p-10 shadow-sm space-y-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Campaign Publishing</span>
+                            <h2 class="text-2xl font-black text-zinc-950 mt-2">Publish a New Product Campaign</h2>
+                            <p class="text-xs text-zinc-600 mt-1">Fill out your product specifications and upload concept imagery to start testing demand immediately.</p>
+                        </div>
+
+                        <form onsubmit="handleCreateCampaign(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Product Name</label>
+                                    <input type="text" id="cp-name" placeholder="e.g. Lumina Smart Desk Lamp" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Category</label>
+                                    <select id="cp-category" class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                        <option value="Lifestyle">Lifestyle</option>
+                                        <option value="Electronics">Electronics</option>
+                                        <option value="Accessories">Accessories</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Inventor / Creator Name</label>
+                                    <input type="text" id="cp-creator" value="Alex Morgan" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Pre-order Price ($)</label>
+                                    <input type="number" min="1" id="cp-price" placeholder="89" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Funding Target ($)</label>
+                                    <input type="number" min="100" id="cp-target" placeholder="12000" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Production Quantity (Units)</label>
+                                    <input type="number" min="10" id="cp-qty" placeholder="500" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Campaign Deadline</label>
+                                    <input type="date" id="cp-deadline" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-700 mb-1">Estimated Delivery Date</label>
+                                    <input type="date" id="cp-delivery" required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1">Product Description</label>
+                                <textarea id="cp-desc" rows="3" placeholder="Describe the core features, problem solved, and unique value proposition..." required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1">Manufacturing Requirements & Materials</label>
+                                <textarea id="cp-specs" rows="2" placeholder="e.g. Anodized aluminum chassis, custom PCB, ultrasonic welding..." required class="w-full bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-700 mb-1">Product Image Upload</label>
+                                <input type="file" id="cp-image-file" accept="image/*" onchange="previewUploadedImage(event)" class="w-full text-xs text-zinc-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-ventora-100 file:text-ventora-900 hover:file:bg-ventora-200 cursor-pointer">
+                                <input type="hidden" id="cp-image-url" value="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80">
+                                <div id="image-preview-container" class="mt-4 hidden">
+                                    <p class="text-[10px] font-bold text-zinc-500 mb-2">Image Preview (Compressed & Ready):</p>
+                                    <img id="image-preview-tag" src="" alt="Preview" class="w-32 h-32 object-cover rounded-xl border border-zinc-200">
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-zinc-100 flex items-center justify-end space-x-4">
+                                <button type="button" onclick="router('inventor-dashboard', 'overview')" class="px-6 py-3 rounded-xl text-xs font-bold text-zinc-700 hover:bg-zinc-100 transition">Cancel</button>
+                                <button type="submit" class="bg-zinc-950 text-ventora-400 font-bold px-8 py-3 rounded-xl text-xs hover:bg-zinc-800 transition shadow-sm">Publish Campaign Live</button>
+                            </div>
+                            <div id="create-feedback" class="text-xs font-bold text-green-700 hidden text-center"></div>
+                        </form>
+                    </div>
+                ` : ''}
+            </div>
+            `;
+        }
+
+        let uploadedBase64Image = null;
+        function previewUploadedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedBase64Image = e.target.result;
+                document.getElementById('cp-image-url').value = uploadedBase64Image;
+                const prevTag = document.getElementById('image-preview-tag');
+                prevTag.src = uploadedBase64Image;
+                document.getElementById('image-preview-container').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleCreateCampaign(e) {
+            e.preventDefault();
+            const name = document.getElementById('cp-name').value;
+            const category = document.getElementById('cp-category').value;
+            const creator = document.getElementById('cp-creator').value;
+            const preorderPrice = parseFloat(document.getElementById('cp-price').value);
+            const fundingTarget = parseFloat(document.getElementById('cp-target').value);
+            const productionQuantity = parseInt(document.getElementById('cp-qty').value);
+            const deadline = document.getElementById('cp-deadline').value;
+            const deliveryDate = document.getElementById('cp-delivery').value;
+            const description = document.getElementById('cp-desc').value;
+            const manufacturingRequirements = document.getElementById('cp-specs').value;
+            const image = document.getElementById('cp-image-url').value;
+
+            if (!name || !preorderPrice || !fundingTarget) return;
+
+            let campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const newCampaign = {
+                id: 'camp-' + Date.now(),
+                name,
+                category,
+                creator,
+                preorderPrice,
+                fundingTarget,
+                raisedAmount: 0,
+                preorderCount: 0,
+                productionQuantity,
+                deadline: deadline || '2026-09-30',
+                deliveryDate: deliveryDate || '2026-12-01',
+                manufacturingRequirements,
+                image: image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80',
+                status: 'Funding',
+                description,
+                createdAt: Date.now()
+            };
+
+            campaigns.unshift(newCampaign);
+            setStore('campaigns', campaigns);
+
+            const fb = document.getElementById('create-feedback');
+            fb.textContent = 'Campaign published successfully! Now live in Explore and on the landing page.';
+            fb.classList.remove('hidden');
+            setTimeout(() => {
+                router('inventor-dashboard', 'overview');
+            }, 1200);
+        }
+
+        // --- View 8: Manufacturer Experience ---
+        function renderManufacturerPortal() {
+            const profiles = getStore('profiles', DEFAULT_PROFILES);
+            const p = profiles.manufacturer;
+            const campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+            const quotes = getStore('quotes', DEFAULT_QUOTES);
+
+            return `
+            <div class="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-ventora-600 bg-ventora-100 px-2.5 py-1 rounded">Manufacturer Hub</span>
+                    <h1 class="text-3xl font-black text-zinc-950 mt-2">Manufacturer Opportunities & Profile</h1>
+                    <p class="text-sm text-zinc-600 mt-1">Browse active inventor campaigns, maintain your workshop profile, and submit tooling & production quotes.</p>
+                </div>
+
+                <!-- Editable Profile Box -->
+                <div class="bg-white rounded-2xl border border-zinc-200 p-8 shadow-sm space-y-6">
+                    <h2 class="text-xl font-bold text-zinc-900">Your Workshop / Company Profile</h2>
+                    <form onsubmit="saveManufacturerProfile(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Company / Workshop Name</label>
+                            <input type="text" id="m-comp" value="${escapeHTML(p.companyName)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Username</label>
+                            <input type="text" id="m-user" value="${escapeHTML(p.username)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Contact Email</label>
+                            <input type="email" id="m-email" value="${escapeHTML(p.email)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Location</label>
+                            <input type="text" id="m-loc" value="${escapeHTML(p.location)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Manufacturing Specialty & Capacity</label>
+                            <input type="text" id="m-spec" value="${escapeHTML(p.specialty)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ventora-500">
+                        </div>
+                        <div class="sm:col-span-3 flex items-center justify-between pt-2">
+                            <button type="submit" class="bg-zinc-950 text-ventora-400 font-bold px-6 py-2.5 rounded-xl text-xs hover:bg-zinc-800 transition">Save Profile</button>
+                            <div id="m-profile-feedback" class="text-xs font-bold text-green-700 hidden">Profile updated successfully!</div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Browse Opportunities -->
+                <div class="space-y-6">
+                    <h2 class="text-xl font-bold text-zinc-900">Active Campaign Opportunities</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${campaigns.map(c => {
+                            const cQuotes = quotes.filter(q => q.campaignId === c.id);
+                            return `
+                            <div class="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="h-40 overflow-hidden bg-zinc-100 relative">
+                                        <img src="${escapeHTML(c.image)}" alt="" class="w-full h-full object-cover">
+                                        <div class="absolute top-3 right-3 bg-ventora-400 text-zinc-950 text-xs font-bold px-2 py-0.5 rounded">${c.productionQuantity} units</div>
+                                    </div>
+                                    <div class="p-6 space-y-2">
+                                        <span class="text-xs font-semibold text-ventora-700 uppercase tracking-wider text-ventora-700 bg-ventora-100 px-2 py-0.5 rounded">${escapeHTML(c.category)}</span>
+                                        <h3 class="font-bold text-zinc-900 text-base">${escapeHTML(c.name)}</h3>
+                                        <p class="text-xs text-zinc-500">Inventor: ${escapeHTML(c.creator)} &middot; Target: ${formatMoney(c.fundingTarget)}</p>
+                                        <p class="text-xs text-zinc-600 line-clamp-2">${escapeHTML(c.manufacturingRequirements)}</p>
+                                    </div>
+                                </div>
+                                <div class="p-6 pt-0">
+                                    <button onclick="router('campaign-detail/${c.id}')" class="w-full bg-zinc-950 text-ventora-400 font-bold py-2.5 rounded-xl text-xs hover:bg-zinc-800 transition">View Specs & Submit Quote (${cQuotes.length} submitted)</button>
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function saveManufacturerProfile(e) {
+            e.preventDefault();
+            let profiles = getStore('profiles', DEFAULT_PROFILES);
+            profiles.manufacturer = {
+                companyName: document.getElementById('m-comp').value,
+                username: document.getElementById('m-user').value,
+                email: document.getElementById('m-email').value,
+                location: document.getElementById('m-loc').value,
+                specialty: document.getElementById('m-spec').value
+            };
+            setStore('profiles', profiles);
+            const fb = document.getElementById('m-profile-feedback');
+            fb.classList.remove('hidden');
+            setTimeout(() => fb.classList.add('hidden'), 2000);
+        }
+
+        function submitManufacturerQuote(e, campaignId) {
+            e.preventDefault();
+            const profiles = getStore('profiles', DEFAULT_PROFILES).manufacturer;
+            const proposedQuantity = parseInt(document.getElementById('q-qty').value);
+            const unitPrice = parseFloat(document.getElementById('q-unit').value);
+            const toolingCharge = parseFloat(document.getElementById('q-tooling').value);
+            const estProductionTime = document.getElementById('q-time').value;
+            const remarks = document.getElementById('q-remarks').value;
+
+            let quotes = getStore('quotes', DEFAULT_QUOTES);
+            const newQuote = {
+                id: 'q-' + Date.now(),
+                campaignId,
+                manufacturerName: profiles.companyName,
+                username: profiles.username,
+                email: profiles.email,
+                proposedQuantity,
+                unitPrice,
+                toolingCharge,
+                estProductionTime,
+                remarks,
+                createdAt: Date.now()
+            };
+
+            quotes.unshift(newQuote);
+            setStore('quotes', quotes);
+
+            const fb = document.getElementById('manuf-feedback');
+            fb.textContent = 'Indicative quote successfully submitted to inventor with your workshop profile!';
+            fb.classList.remove('hidden');
+            setTimeout(() => { router('campaign-detail-' + campaignId); }, 1500);
+        }
+
+        function expressManufacturerInterest(campaignId) {
+            const profiles = getStore('profiles', DEFAULT_PROFILES).manufacturer;
+            let interests = getStore('manuf_interests', DEFAULT_MANUF_INTERESTS);
+            interests.unshift({
+                id: 'mi-' + Date.now(),
+                campaignId,
+                manufacturerName: profiles.companyName,
+                username: profiles.username,
+                email: profiles.email,
+                location: profiles.location,
+                specialty: profiles.specialty,
+                createdAt: Date.now()
+            });
+            setStore('manuf_interests', interests);
+            alert('Expressed production interest successfully!');
+            router('campaign-detail-' + campaignId);
+        }
+
+        // --- View 9: Influencer Experience ---
+        function renderInfluencerPortal() {
+            const profiles = getStore('profiles', DEFAULT_PROFILES);
+            const p = profiles.influencer;
+            const campaigns = getStore('campaigns', DEFAULT_CAMPAIGNS);
+
+            return `
+            <div class="fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-purple-700 bg-purple-100 px-2.5 py-1 rounded">Influencer Network</span>
+                    <h1 class="text-3xl font-black text-zinc-950 mt-2">Influencer Profile & Promotion Opportunities</h1>
+                    <p class="text-sm text-zinc-600 mt-1">Maintain your media kit profile and discover category innovations to promote to your audience.</p>
+                </div>
+
+                <!-- Editable Profile Box -->
+                <div class="bg-white rounded-2xl border border-zinc-200 p-8 shadow-sm space-y-6">
+                    <h2 class="text-xl font-bold text-zinc-900">Your Media Kit & Profile</h2>
+                    <form onsubmit="saveInfluencerProfile(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Name / Channel Name</label>
+                            <input type="text" id="inf-name" value="${escapeHTML(p.name)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Username / Handle</label>
+                            <input type="text" id="inf-user" value="${escapeHTML(p.username)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Platform</label>
+                            <input type="text" id="inf-plat" value="${escapeHTML(p.platform)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Profile Link</label>
+                            <input type="url" id="inf-link" value="${escapeHTML(p.handleLink)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Audience Size</label>
+                            <input type="text" id="inf-aud" value="${escapeHTML(p.audienceSize)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-700 mb-1">Contact Email</label>
+                            <input type="email" id="inf-mail" value="${escapeHTML(p.email)}" required class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-4 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                        <div class="sm:col-span-3 flex items-center justify-between pt-2">
+                            <button type="submit" class="bg-zinc-950 text-purple-300 font-bold px-6 py-2.5 rounded-xl text-xs hover:bg-zinc-800 transition">Save Profile</button>
+                            <div id="inf-profile-feedback" class="text-xs font-bold text-green-700 hidden">Profile updated successfully!</div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Browse Campaigns for Promotion -->
+                <div class="space-y-6">
+                    <h2 class="text-xl font-bold text-zinc-900">Campaigns Open for Promotion</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${campaigns.map(c => `
+                            <div class="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="h-40 overflow-hidden bg-zinc-100">
+                                        <img src="${escapeHTML(c.image)}" alt="" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="p-6 space-y-2">
+                                        <span class="text-xs font-semibold text-ventora-700 uppercase tracking-wider text-purple-700 bg-purple-100 px-2 py-0.5 rounded">${escapeHTML(c.category)}</span>
+                                        <h3 class="font-bold text-zinc-900 text-base">${escapeHTML(c.name)}</h3>
+                                        <p class="text-xs text-zinc-500">Creator: ${escapeHTML(c.creator)}</p>
+                                        <p class="text-xs text-zinc-600 line-clamp-2">${escapeHTML(c.description)}</p>
+                                    </div>
+                                </div>
+                                <div class="p-6 pt-0">
+                                    <button onclick="router('campaign-detail/${c.id}')" class="w-full bg-zinc-950 text-purple-300 font-bold py-2.5 rounded-xl text-xs hover:bg-zinc-800 transition">View & Express Promo Interest</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+
+        function saveInfluencerProfile(e) {
+            e.preventDefault();
+            let profiles = getStore('profiles', DEFAULT_PROFILES);
+            profiles.influencer = {
+                name: document.getElementById('inf-name').value,
+                username: document.getElementById('inf-user').value,
+                platform: document.getElementById('inf-plat').value,
+                handleLink: document.getElementById('inf-link').value,
+                audienceSize: document.getElementById('inf-aud').value,
+                email: document.getElementById('inf-mail').value
+            };
+            setStore('profiles', profiles);
+            const fb = document.getElementById('inf-profile-feedback');
+            fb.classList.remove('hidden');
+            setTimeout(() => fb.classList.add('hidden'), 2000);
+        }
+
+        function submitInfluencerInterest(e, campaignId) {
+            e.preventDefault();
+            const profiles = getStore('profiles', DEFAULT_PROFILES).influencer;
+            const estimatedRate = document.getElementById('inf-rate').value;
+
+            let interests = getStore('influencer_interests', DEFAULT_INFLUENCER_INTERESTS);
+            interests.unshift({
+                id: 'ii-' + Date.now(),
+                campaignId,
+                name: profiles.name,
+                username: profiles.username,
+                platform: profiles.platform,
+                handleLink: profiles.handleLink,
+                audienceSize: profiles.audienceSize,
+                email: profiles.email,
+                estimatedRate,
+                createdAt: Date.now()
+            });
+            setStore('influencer_interests', interests);
+
+            const fb = document.getElementById('inf-feedback');
+            fb.textContent = 'Interest and media kit profile successfully submitted to inventor!';
+            fb.classList.remove('hidden');
+            setTimeout(() => { router('campaign-detail-' + campaignId); }, 1500);
+        }
+    </script>
+</body>
+</html>
